@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
+  <meta name="description" content="Cafetería Villa Café — Tienda y Pedidos Online en Yopal, Casanare. Empanadas, jugos, lácteos, desayunos y panadería tradicional. Domicilios al 311 836 2926.">
+  <meta name="theme-color" content="#190f0a">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Pedidos Online - Cafetería Villa Café">
+  <meta property="og:description" content="Haz tu pedido en línea de empanadas, desayunos, jugos naturales y lácteos frescos en Yopal.">
+  <meta property="og:image" content="assets/img/logo/logo-villacafe.jpg">
+  <meta property="og:type" content="website">
+
+  <title>Pedidos - Cafetería Villa Café | Tienda Online Yopal</title>
+  <link rel="icon" type="image/jpeg" href="assets/img/logo/logo-villacafe.jpg">
+
+  <!-- Fuentes Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- =====================================================
+       ARQUITECTURA CSS — Cafetería Villa Café
+       1. variables.css  → Tokens de diseño (colores, fuentes, radios)
+       2. tienda.css     → Layout, header, tienda, carrito, checkout, footer
+       3. admin.css      → Panel de administración oculto
+       ===================================================== -->
+  <link rel="stylesheet" href="assets/css/variables.css?v=2026">
+  <link rel="stylesheet" href="assets/css/tienda.css?v=2026">
+  <link rel="stylesheet" href="assets/css/admin.css?v=2026">
+</head>
+<body>
+
+  <!-- ============================================================
+       NOTIFICACIÓN OBLIGATORIA AL INGRESAR (KOQUIS & DATOS)
+       ============================================================ -->
+  <div class="welcome-notice-overlay active" id="welcomeNoticeOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeNoticeTitle">
+    <div class="welcome-notice-card">
+      <div class="welcome-notice-badge">
+        <i class="fa-solid fa-cookie-bite"></i>
+        <span>Bienvenido a Cafetería Villa Café</span>
+      </div>
+      <div class="welcome-notice-body">
+        <h3 id="welcomeNoticeTitle">Aviso de Privacidad, Tratamiento de Datos y Koquis</h3>
+        <p>
+          Para brindarte la mejor experiencia de compra, recordar tu pedido en el carrito y gestionar tus domicilios de forma rápida en Yopal, necesitamos tu autorización para el uso de <strong>Koquis (Cookies técnicas)</strong> , el <strong>Tratamiento de Datos Personales</strong> (Ley 1581 de 2012) y el <strong>Estatuto del Consumidor</strong> (Ley 1480 de 2011).
+        </p>
+
+        <div class="welcome-notice-box">
+          <strong>¿Qué autorizas al continuar?</strong>
+          <ul>
+            <li>Almacenar temporalmente los productos en tu carrito de compras.</li>
+            <li>Gestionar de forma segura tus pedidos hacia WhatsApp o Wompi/Nequi.</li>
+            <li>No compartimos tu información con publicidad invasiva ni redes externas.</li>
+          </ul>
+        </div>
+
+        <p style="font-size:0.8rem;color:#6b7280;margin:0;">
+          Puedes consultar los detalles completos en nuestra <a href="javascript:void(0)" onclick="openModalDatos()" style="color:var(--color-accent);font-weight:700;text-decoration:underline;">Política de Tratamiento de Datos</a> y <a href="javascript:void(0)" onclick="openModalCookies()" style="color:var(--color-accent);font-weight:700;text-decoration:underline;">Política de Koquis</a>.
+        </p>
+      </div>
+      <div class="welcome-notice-footer">
+        <button type="button" class="btn-welcome-accept" onclick="aceptarNotificacionInicial()">
+          <i class="fa-solid fa-check"></i> ACEPTAR Y CONTINUAR A LA TIENDA
+        </button>
+        <button type="button" class="btn-welcome-config" onclick="openModalCookies()">
+          Configurar preferencias
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Línea superior acento Can West -->
+  <div class="top-line"></div>
+
+  <!-- ============================================================
+       1. HEADER (ESTILO CAN WEST CON COLORES VILLA CAFE)
+       ============================================================ -->
+  <header class="header">
+    <div class="header__inner">
+
+      <!-- Logo de perfil cafetero -->
+      <a href="index.html" class="header-logo" aria-label="Cafetería Villa Café - Inicio">
+        <img src="assets/img/logo/logo-villacafe.jpg" alt="Logo Cafetería Villa Café">
+        <div class="header-logo-text">
+          <span class="title">Villa Café</span>
+          <span class="subtitle">Cafetería & Sabor · Yopal</span>
+        </div>
+      </a>
+
+      <!-- Navegación central Can West -->
+      <nav class="header-nav" aria-label="Menú principal">
+        <ul>
+          <li><a href="#promos" class="active">PROMOS</a></li>
+          <li><a href="#tienda">TIENDA / CARTA</a></li>
+          <li><a href="#como-ordenar">CÓMO ORDENAR</a></li>
+          <li><a href="#contacto">SEDE & HORARIOS</a></li>
+        </ul>
+      </nav>
+
+      <!-- Botón WhatsApp y Carrito Can West -->
+      <div class="header-right">
+        <div class="header-phone">
+          <a href="https://wa.me/573118362926" target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>311 836 2926</span>
+          </a>
+        </div>
+
+        <div class="header-order-box" onclick="irAlPedidoMovil();" title="Ver mi pedido">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span>Mi Pedido</span>
+          <span class="header-order-badge" id="headerOrderBadge">0</span>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- ============================================================
+       2. BANNER SUPERIOR CON PROMOCIONES (CAN WEST STYLE)
+       ============================================================ -->
+  <section class="section-banner" id="promos">
+    <div class="banner-container">
+
+      <div class="banner-title-wrap">
+        <div class="banner-badge">
+          <i class="fa-solid fa-fire"></i> OFERTAS ESPECIALES DEL DÍA
+        </div>
+        <h1 class="banner-main-title">
+          Promociones para <span>Disfrutar & Ahorrar</span>
+        </h1>
+        <p class="banner-subtitle">
+          Agrega tus combos favoritos directamente a la orden con un solo clic. ¡Aprovecha hoy!
+        </p>
+      </div>
+
+      <!-- Grid de 4 Promociones estilo Can West -->
+      <div class="banner-promos-grid">
+
+        <!-- PROMO 1 -->
+        <div class="banner-promo-card card-desayuno highlight">
+          <span class="banner-promo-tag">MÁS POPULAR</span>
+          <div class="banner-promo-title">
+            Combo Desayuno Feliz
+          </div>
+          <p class="banner-promo-desc">
+            Pide <strong>2 Desayunos Especiales</strong> y te obsequiamos <strong>1 tinto tradicional + 1 buñuelo</strong> recién hecho.
+          </p>
+          <div class="banner-promo-footer">
+            <div class="banner-promo-price">
+              <span class="val">$16.000</span>
+              <span class="save">Ahorras $4.500</span>
+            </div>
+            <button class="btn-promo-add" onclick="agregarPromoBanner('promo-desayuno')">
+              <i class="fa-solid fa-plus"></i> AGREGAR
+            </button>
+          </div>
+        </div>
+
+        <!-- PROMO 2 -->
+        <div class="banner-promo-card card-empanadas">
+          <span class="banner-promo-tag">DÚO FAVORITO</span>
+          <div class="banner-promo-title">
+            Dúo Empanada + Jugo
+          </div>
+          <p class="banner-promo-desc">
+            Lleva <strong>4 empanadas de pipián o harina</strong> y recibe <strong>1 jugo natural de 240 ml</strong> totalmente gratis.
+          </p>
+          <div class="banner-promo-footer">
+            <div class="banner-promo-price">
+              <span class="val">$12.000</span>
+              <span class="save">Jugo Gratis ($3.500)</span>
+            </div>
+            <button class="btn-promo-add" onclick="agregarPromoBanner('promo-empanadas')">
+              <i class="fa-solid fa-plus"></i> AGREGAR
+            </button>
+          </div>
+        </div>
+
+        <!-- PROMO 3 -->
+        <div class="banner-promo-card card-merienda">
+          <span class="banner-promo-tag">SALUDABLE</span>
+          <div class="banner-promo-title">
+            Merienda Saludable
+          </div>
+          <p class="banner-promo-desc">
+            Elige <strong>3 bebidas naturales</strong> (yogurt, avena y kumis) y te regalamos <strong>2 galletas artesanales</strong> de avena.
+          </p>
+          <div class="banner-promo-footer">
+            <div class="banner-promo-price">
+              <span class="val">$10.500</span>
+              <span class="save">2 Galletas Gratis</span>
+            </div>
+            <button class="btn-promo-add" onclick="agregarPromoBanner('promo-merienda')">
+              <i class="fa-solid fa-plus"></i> AGREGAR
+            </button>
+          </div>
+        </div>
+
+        <!-- PROMO 4 -->
+        <div class="banner-promo-card card-familiar">
+          <span class="banner-promo-tag">FAMILIAR</span>
+          <div class="banner-promo-title">
+            Paquete Familiar
+          </div>
+          <p class="banner-promo-desc">
+            Pide <strong>6 empanadas</strong> calientes y te incluimos <strong>1 porción de ponqué casero</strong> esponjoso de cortesía.
+          </p>
+          <div class="banner-promo-footer">
+            <div class="banner-promo-price">
+              <span class="val">$18.000</span>
+              <span class="save">Ponqué Gratis</span>
+            </div>
+            <button class="btn-promo-add" onclick="agregarPromoBanner('promo-familiar')">
+              <i class="fa-solid fa-plus"></i> AGREGAR
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       3. CONTENEDOR DE LA TIENDA (DOS COLUMNAS ESTILO CAN WEST)
+       ============================================================ -->
+  <main class="contenedor-tienda" id="tienda">
+    <div class="columnas">
+
+      <!-- ========================================================
+           COLUMNA CENTRO: LOS 3 PASOS DEL PEDIDO (CAN WEST FLOW)
+           ======================================================== -->
+      <div class="columna columna-centro" id="como-ordenar">
+
+        <!-- PASO 1: ¿CÓMO ORDENAR? -->
+        <div class="paso">
+          <div class="pasoHeader">
+            <div class="pasoNumero" id="paso1">1</div>
+            <div class="pasoTitulo">¿Cómo ordenar?</div>
+          </div>
+          <div class="pasoContenido">
+            <div class="opciones-ordenar">
+
+              <!-- Opción 1: Domicilio -->
+              <div id="opcionTipo1" class="opcion-tipo activa" onclick="tipopedido('Entrega a domicilio', 1);">
+                <i class="fa-solid fa-motorcycle icono"></i>
+                <span class="nombre">Domicilio</span>
+                <span class="sub">A tu casa u oficina</span>
+              </div>
+
+              <!-- Opción 2: A la mesa -->
+              <div id="opcionTipo2" class="opcion-tipo" onclick="tipopedido('Servir en mesa', 2);">
+                <i class="fa-solid fa-utensils icono"></i>
+                <span class="nombre">A la mesa</span>
+                <span class="sub">Consumir en el local</span>
+              </div>
+
+              <!-- Opción 3: Recoger en sede -->
+              <div id="opcionTipo3" class="opcion-tipo" onclick="tipopedido('Recoger en sede', 3);">
+                <i class="fa-solid fa-bag-shopping icono"></i>
+                <span class="nombre">Recoger en sede</span>
+                <span class="sub">Listo para llevar</span>
+              </div>
+
+            </div>
+          </div>
+        </div><!-- /.paso 1 -->
+
+
+        <!-- PASO 2: ¿DÓNDE QUIERES ORDENAR? -->
+        <div class="paso">
+          <div class="pasoHeader">
+            <div class="pasoNumero" id="paso2">2</div>
+            <div class="pasoTitulo">¿Dónde quieres ordenar?</div>
+          </div>
+          <div class="pasoContenido">
+            <div class="paso-contenido-donde" id="pasoContenidoDonde">
+              <!-- Se genera dinámicamente según el Paso 1 -->
+            </div>
+          </div>
+        </div><!-- /.paso 2 -->
+
+
+        <!-- PASO 3: ¿QUÉ QUIERES ORDENAR? (CATEGORÍAS & PRODUCTOS) -->
+        <div class="paso">
+          <div class="pasoHeader">
+            <div class="pasoNumero" id="paso3">3</div>
+            <div class="pasoTitulo">¿Qué quieres ordenar?</div>
+          </div>
+          <div class="pasoContenido">
+
+            <!-- Selector Select Móvil Can West -->
+            <select class="select-categoria-mobile" id="selectCategoriaMobile">
+              <option value="todos">TODOS LOS PRODUCTOS</option>
+              <option value="comidas">Comidas Tradicionales</option>
+              <option value="bebidas">Bebidas & Café</option>
+              <option value="lacteos">Lácteos Naturales</option>
+              <option value="panaderia">Panadería Artesanal</option>
+            </select>
+
+            <!-- Categorías Bar Desktop -->
+            <div class="categorias-bar">
+              <button class="categoria-pill activa" data-cat="todos" onclick="filtrarCategoria('todos')">
+                <i class="fa-solid fa-border-all"></i> Todos
+              </button>
+              <button class="categoria-pill" data-cat="comidas" onclick="filtrarCategoria('comidas')">
+                Comidas
+              </button>
+              <button class="categoria-pill" data-cat="bebidas" onclick="filtrarCategoria('bebidas')">
+                Bebidas & Café
+              </button>
+              <button class="categoria-pill" data-cat="lacteos" onclick="filtrarCategoria('lacteos')">
+                Lácteos
+              </button>
+              <button class="categoria-pill" data-cat="panaderia" onclick="filtrarCategoria('panaderia')">
+                Panadería
+              </button>
+            </div>
+
+            <!-- Título de sección categoría -->
+            <div class="categoria-titulo-destacada">
+              <h2 id="categoriaTituloTexto">Todos los productos</h2>
+              <span>Precios en pesos colombianos ($COP)</span>
+            </div>
+
+            <!-- Grid de Fichas de Productos (Exacto Can West) -->
+            <div class="productos-grid-tienda" id="productosGridTienda">
+              <!-- Se renderiza desde tienda.js con los 17 productos -->
+            </div>
+
+          </div>
+        </div><!-- /.paso 3 -->
+
+      </div><!-- /.columna-centro -->
+
+
+      <!-- ========================================================
+           COLUMNA DERECHA: RESUMEN DEL PEDIDO FIJO (CAN WEST STYLE)
+           ======================================================== -->
+      <aside class="columna columna-derecha" id="columnaDerechaPedido">
+
+        <div class="pedidoEstatico-wrap">
+
+          <!-- Header Pedido Estático -->
+          <div class="pedidoEstatico-header">
+            <h3><i class="fa-solid fa-receipt"></i> DETALLES DE LA ORDEN</h3>
+            <span class="itemsCountBadge" id="itemsCountBadge">0 ítems</span>
+          </div>
+
+          <!-- Indicaciones Tipo de Entrega -->
+          <div class="orden-indicaciones">
+            <span>Tipo: <strong id="resumenTipoPedido">Entrega a domicilio</strong></span>
+            <span><i class="fa-solid fa-location-dot" style="color:var(--color-accent);"></i> Yopal</span>
+          </div>
+
+          <!-- Lista de ítems agregados -->
+          <div class="lista-pedido-items" id="listaPedidoItems">
+            <!-- Renderizado por tienda.js -->
+          </div>
+
+          <!-- Forma de Pago (Can West Radio Style) -->
+          <div class="sideFormaPago">
+            <h4>Elige la forma de pago</h4>
+            <div class="formas-pago-grid">
+
+              <!-- Nequi Negocios -->
+              <label class="forma-pago-radio seleccionada">
+                <input type="radio" name="formaPago" value="Nequi Negocios (3118362926)" checked>
+                <span>Nequi Negocios</span>
+                <span class="pago-badge badge-nequi">3118362926</span>
+              </label>
+
+              <!-- Wompi Bancolombia (SIN PSE) -->
+              <label class="forma-pago-radio">
+                <input type="radio" name="formaPago" value="Wompi (Bancolombia)">
+                <span>Wompi en línea</span>
+                <span class="pago-badge badge-wompi">Bancolombia</span>
+              </label>
+
+              <!-- Efectivo -->
+              <label class="forma-pago-radio">
+                <input type="radio" name="formaPago" value="Efectivo contra entrega">
+                <span>Efectivo</span>
+                <span class="pago-badge badge-efectivo">Al recibir</span>
+              </label>
+
+            </div>
+
+            <!-- Botón rápido para copiar Nequi -->
+            <div class="nequi-quick-copy-bar">
+              <span>Nequi: <strong>3118362926</strong></span>
+              <button type="button" class="btn-copiar-nequi" onclick="copiarNequi();" title="Copiar número Nequi">
+                <i class="fa-regular fa-copy"></i> Copiar
+              </button>
+            </div>
+          </div>
+
+          <!-- Campo de Cupón de Descuento Can West -->
+          <div style="padding:0.75rem 1.25rem;background:#fff;display:flex;gap:0.4rem;border-top:1px solid var(--color-border);">
+            <input type="text" id="inputCupon" placeholder="Introduce tu cupón (ej: VILLACAFE)"
+                   style="flex:1;padding:0.45rem 0.75rem;border:1.5px solid var(--color-border);border-radius:6px;font-size:0.8rem;text-transform:uppercase;">
+            <button onclick="aplicarCupon()" style="background:var(--color-dark);color:#fff;border:none;padding:0.45rem 0.85rem;border-radius:6px;font-size:0.8rem;font-weight:800;cursor:pointer;">
+              Ok
+            </button>
+          </div>
+
+          <!-- Totales -->
+          <div class="pedido-totales">
+            <div class="total-linea">
+              <span>Subtotal productos:</span>
+              <strong id="resumenSubtotal">$0</strong>
+            </div>
+            <div class="total-linea">
+              <span>Domicilio:</span>
+              <strong id="resumenDomicilio">Gratis</strong>
+            </div>
+            <div class="total-linea" id="filaDescuento" style="display:none;color:#27ae60;">
+              <span>Descuento cupón:</span>
+              <strong id="resumenDescuento">-$0</strong>
+            </div>
+            <div class="total-linea destacada">
+              <span>TOTAL A PAGAR:</span>
+              <span class="monto" id="resumenTotal">$0</span>
+            </div>
+          </div>
+
+          <!-- Autorización Tratamiento de Datos (Ley 1581 de 2012) (Ley 1581 de 2012) -->
+          <div class="checkbox-datos-wrap">
+            <label class="checkbox-datos-label">
+              <input type="checkbox" id="checkAceptoDatos" checked>
+              <span>Autorizo el tratamiento de mis datos personales para la gestión y entrega de mi pedido según la <a href="javascript:void(0)" onclick="openModalDatos()">Política de Tratamiento de Datos (Ley 1581 de 2012)</a> (Ley 1581 de 2012).</span>
+            </label>
+          </div>
+
+          <!-- Botón de Pago Principal Can West -->
+          <div class="btnPagar-container">
+            <button type="button" class="btnPagar" onclick="pagarPedidoWhatsApp();">
+              <i class="fa-brands fa-whatsapp"></i> PAGAR / ENVIAR PEDIDO
+            </button>
+          </div>
+
+        </div><!-- /.pedidoEstatico-wrap -->
+
+      </aside><!-- /.columna-derecha -->
+
+    </div><!-- /.columnas -->
+  </main>
+
+
+  <!-- ============================================================
+       4. PESTAÑA DESPLEGABLE MÓVIL (CAN WEST)
+       ============================================================ -->
+  <div class="pedido-flotante-movil" id="pedidoFlotanteMovil">
+    <div class="pedido-flotante-info">
+      <i class="fa-solid fa-bag-shopping" style="color:var(--color-accent);font-size:1.3rem;"></i>
+      <div>
+        <div style="font-size:0.75rem;color:#d1b8ab;">Total (<span id="flotanteCantidad">0</span> ítems)</div>
+        <div class="pedido-flotante-total" id="flotanteTotal">$0</div>
+      </div>
+    </div>
+    <button class="btn-ver-pedido-movil" onclick="irAlPedidoMovil();">
+      <i class="fa-solid fa-arrow-down"></i> VER MI PEDIDO
+    </button>
+  </div>
+
+
+  <!-- ============================================================
+       5. FOOTER VILLA CAFÉ (CON TRIGGER ADMIN OCULTO)
+       ============================================================ -->
+  <footer class="footer-tienda" id="contacto">
+    <div class="footer-inner">
+
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:0.6rem;">
+          <img src="assets/img/logo/logo-villacafe.jpg" alt="Villa Café" style="width:40px;height:40px;border-radius:50%;border:2px solid var(--color-accent);">
+          <strong style="font-family:var(--font-serif);font-size:1.2rem;color:#fff;">Villa Café</strong>
+        </div>
+        <p>
+          Tu rincón de sabor y calidez en Yopal, Casanare. Empanadas, desayunos típicos, lácteos 100% naturales y café especial.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Horario de Atención</h4>
+        <ul>
+          <li>Lunes a Jueves: 6:00 a.m. – 7:00 p.m.</li>
+          <li>Viernes: 6:00 a.m. – 8:00 p.m.</li>
+          <li>Sábado: 7:00 a.m. – 6:00 p.m.</li>
+          <li>Domingo: Cerrado</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Sede & Contacto</h4>
+        <ul>
+          <li>Cra. 23 No. 12-86, Yopal, Casanare</li>
+          <li><a href="tel:+573118362926">311 836 2926</a></li>
+          <li><a href="https://wa.me/573118362926" target="_blank" rel="noopener">Pedidos WhatsApp: 311 836 2926</a></li>
+          <li>Métodos: Nequi Negocios · Wompi · Efectivo</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Copyright con Trigger Oculto de Administrador (3 clics o candado) -->
+    <div class="footer-bottom">
+      <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">
+        <span id="adminTrigger" onclick="handleAdminTrigger(event)" title="Haz 3 clics para acceder">
+          © 2026 Cafetería Villa Café · Yopal, Casanare. Todos los derechos reservados.
+        </span>
+        <button type="button" onclick="openAdminLogin()" title="Acceso Administrador"
+                style="background:none;border:none;cursor:pointer;opacity:0.35;font-size:0.85rem;padding:2px 4px;line-height:1;transition:opacity 0.2s;"
+                onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.35'">
+          <i class="fa-solid fa-lock"></i>
+        </button>
+      </div>
+            <div class="footer-legal-links" style="display:flex;flex-wrap:wrap;gap:0.6rem;justify-content:center;margin:0.6rem 0;">
+        <button type="button" class="footer-legal-link" onclick="openLegalModal('modalAvisoLegal')">Aviso Legal</button>
+        <span style="color:var(--color-gray-500);">·</span>
+        <button type="button" class="footer-legal-link" onclick="openLegalModal('modalTerminos')">Términos y Condiciones</button>
+        <span style="color:var(--color-gray-500);">·</span>
+        <button type="button" class="footer-legal-link" onclick="openModalDatos()">Política de Privacidad y Datos</button>
+        <span style="color:var(--color-gray-500);">·</span>
+        <button type="button" class="footer-legal-link" onclick="openLegalModal('modalEnvios')">Envíos y Entregas</button>
+        <span style="color:var(--color-gray-500);">·</span>
+        <button type="button" class="footer-legal-link" onclick="openLegalModal('modalConsumidor')">Estatuto del Consumidor (Ley 1480 de 2011)</button>
+        <span style="color:var(--color-gray-500);">·</span>
+        <button type="button" class="footer-legal-link" onclick="openLegalModal('modalDevoluciones')">Devoluciones y Reembolsos</button>
+        <span style="color:var(--color-gray-500);">·</span>
+        <button type="button" class="footer-legal-link" onclick="openLegalModal('modalSeguridad')">Seguridad y Copyright</button>
+        <span style="color:var(--color-gray-500);">·</span>
+        <button type="button" class="footer-legal-link" onclick="openModalCookies()">Cookies</button>
+      </div>
+      <span>Hecho en Colombia</span>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       6. MODAL LOGIN Y PANEL ADMIN OCULTO (CONSERVADO Y ACTIVO)
+       ============================================================ -->
+  <div class="admin-login-overlay" id="adminLoginOverlay">
+    <div class="admin-login-box">
+      <div class="admin-login-box__logo">
+        <span class="admin-icon"><i class="fa-solid fa-shield-halved"></i></span>
+        <h2>Villa Café Admin</h2>
+        <p>Panel de administración</p>
+      </div>
+      <div class="admin-form-group">
+        <label for="adminUser">Usuario</label>
+        <input type="text" id="adminUser" placeholder="Nombre de usuario" autocomplete="off">
+      </div>
+      <div class="admin-form-group">
+        <label for="adminPass">Contraseña</label>
+        <input type="password" id="adminPass" placeholder="••••••••">
+      </div>
+      <button class="admin-btn-login" onclick="adminLogin()">
+        <i class="fa-solid fa-right-to-bracket"></i> Entrar al panel
+      </button>
+      <button class="admin-btn-cancel" onclick="closeAdminLogin()">Cancelar</button>
+      <div class="admin-login-error" id="adminLoginError">
+        Usuario o contraseña incorrectos
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-panel" id="adminPanel">
+    <div class="admin-panel__header">
+      <div class="admin-panel__header-brand">
+        <div>
+          <div style="display:flex;align-items:center;gap:0.6rem;">
+            <h1>Villa Café</h1>
+            <span class="admin-badge">ADMIN E-COMMERCE</span>
+          </div>
+          <p>Panel integral de administración · Cafetería Villa Café Yopal</p>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <button class="admin-btn-logout" onclick="closeAdminPanel()" title="Ver la tienda" style="background:rgba(255,255,255,0.15);">
+          <i class="fa-solid fa-store"></i> Ver Tienda
+        </button>
+        <button class="admin-btn-logout" onclick="adminLogout()" title="Cerrar sesión">
+          <i class="fa-solid fa-right-from-bracket"></i> Salir
+        </button>
+      </div>
+    </div>
+
+    <!-- Pestañas Superiores -->
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="productos" onclick="switchAdminTab('productos')">
+        <i class="fa-solid fa-boxes-stacked"></i> Productos & Carta
+      </button>
+      <button class="admin-tab" data-tab="promos" onclick="switchAdminTab('promos')">
+        <i class="fa-solid fa-fire"></i> Promociones Banner
+      </button>
+      <button class="admin-tab" data-tab="config" onclick="switchAdminTab('config')">
+        <i class="fa-solid fa-sliders"></i> Configuración Tienda
+      </button>
+      <button class="admin-tab" data-tab="acceso" onclick="switchAdminTab('acceso')">
+        <i class="fa-solid fa-key"></i> Seguridad & Acceso
+      </button>
+      <button class="admin-tab" data-tab="info" onclick="switchAdminTab('info')">
+        <i class="fa-solid fa-circle-question"></i> Ayuda & Respaldo
+      </button>
+    </div>
+
+    <!-- Contenido de las Secciones -->
+    <div class="admin-content">
+
+      <!-- ================= 1. TAB PRODUCTOS ================= -->
+      <div class="admin-section active" id="adminSection-productos">
+        <!-- Estadísticas -->
+        <div class="admin-stats">
+          <div class="admin-stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-tags"></i></div>
+            <div>
+              <div class="stat-value" id="adminStatTotal">17</div>
+              <div class="stat-label">Total Productos</div>
+            </div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <div>
+              <div class="stat-value" id="adminStatVisibles">17</div>
+              <div class="stat-label">Visibles en Tienda</div>
+            </div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-phone"></i></div>
+            <div>
+              <div class="stat-value" id="adminStatWa" style="font-size:1.05rem;">311 836 2926</div>
+              <div class="stat-label">WhatsApp Pedidos</div>
+            </div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-motorcycle"></i></div>
+            <div>
+              <div class="stat-value" id="adminStatDom" style="font-size:1.05rem;">$7.000 / $10.000</div>
+              <div class="stat-label">Costo Domicilio</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Toolbar Superior: Botón Agregar + Buscador + Filtro -->
+        <div class="admin-toolbar">
+          <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+            <button class="admin-btn-add" onclick="openProductModal()">
+              <i class="fa-solid fa-plus"></i> + Nuevo Producto
+            </button>
+            <span style="font-size:0.85rem;color:#64748b;" id="adminTableSummary">Cargando catálogo...</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+            <input type="text" class="admin-search-input" id="adminSearchInput"
+                   placeholder="Buscar por nombre..." oninput="filterAdminProducts()">
+            <select id="adminCategoryFilter" onchange="filterAdminProducts()"
+                    style="padding:0.55rem 0.8rem;border:1.5px solid #cbd5e1;border-radius:8px;font-size:0.88rem;background:#fff;outline:none;">
+              <option value="todos">Todas las categorías</option>
+              <option value="comidas">Comidas</option>
+              <option value="bebidas">Bebidas</option>
+              <option value="lacteos">Lácteos</option>
+              <option value="panaderia">Panadería</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Tabla de Gestión de Productos -->
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th style="width:70px;">Foto</th>
+                <th>Producto / Descripción</th>
+                <th style="width:120px;">Categoría</th>
+                <th style="width:140px;">Precio (COP)</th>
+                <th style="width:85px;text-align:center;">Visible</th>
+                <th style="width:110px;text-align:center;">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ================= 2. TAB PROMOCIONES ================= -->
+      <div class="admin-section" id="adminSection-promos">
+        <div class="admin-section-title" style="margin-bottom:1rem;font-size:1.1rem;font-weight:800;color:#0f172a;">
+          <i class="fa-solid fa-fire" style="color:#c26a3a;"></i> Promociones del Banner Superior
+        </div>
+        <p style="font-size:0.85rem;color:#64748b;margin-bottom:1.5rem;">
+          Personaliza los títulos, descripciones y precios de las 4 ofertas destacadas del inicio de la página.
+        </p>
+
+        <div class="admin-config-grid">
+          <!-- Promo 1 -->
+          <div class="admin-card">
+            <h3> Promo 1: Combo Desayuno</h3>
+            <div class="admin-form-group">
+              <label for="promo1Title">Título de la oferta</label>
+              <input type="text" id="promo1Title" value="Combo Desayuno Feliz">
+            </div>
+            <div class="admin-form-group">
+              <label for="promo1Desc">Descripción del combo</label>
+              <textarea id="promo1Desc" rows="2">Pide 2 Desayunos Especiales y te obsequiamos 1 tinto tradicional + 1 buñuelo recién hecho.</textarea>
+            </div>
+            <div class="admin-form-row">
+              <div class="admin-form-group">
+                <label for="promo1Price">Precio combo</label>
+                <input type="text" id="promo1Price" value="$16.000">
+              </div>
+              <div class="admin-form-group">
+                <label for="promo1Save">Ahorro / Obsequio</label>
+                <input type="text" id="promo1Save" value="Ahorras $4.500">
+              </div>
+            </div>
+          </div>
+
+          <!-- Promo 2 -->
+          <div class="admin-card">
+            <h3>Promo 2: Dúo Empanada + Jugo</h3>
+            <div class="admin-form-group">
+              <label for="promo2Title">Título de la oferta</label>
+              <input type="text" id="promo2Title" value="Dúo Empanada + Jugo">
+            </div>
+            <div class="admin-form-group">
+              <label for="promo2Desc">Descripción del combo</label>
+              <textarea id="promo2Desc" rows="2">Lleva 4 empanadas de pipián o harina y recibe 1 jugo natural de 240 ml totalmente gratis.</textarea>
+            </div>
+            <div class="admin-form-row">
+              <div class="admin-form-group">
+                <label for="promo2Price">Precio combo</label>
+                <input type="text" id="promo2Price" value="$12.000">
+              </div>
+              <div class="admin-form-group">
+                <label for="promo2Save">Ahorro / Obsequio</label>
+                <input type="text" id="promo2Save" value="Jugo Gratis ($3.500)">
+              </div>
+            </div>
+          </div>
+
+          <!-- Promo 3 -->
+          <div class="admin-card">
+            <h3>Promo 3: Merienda Saludable</h3>
+            <div class="admin-form-group">
+              <label for="promo3Title">Título de la oferta</label>
+              <input type="text" id="promo3Title" value="Merienda Saludable">
+            </div>
+            <div class="admin-form-group">
+              <label for="promo3Desc">Descripción del combo</label>
+              <textarea id="promo3Desc" rows="2">Elige 3 bebidas naturales (yogurt, avena y kumis) y te regalamos 2 galletas artesanales de avena.</textarea>
+            </div>
+            <div class="admin-form-row">
+              <div class="admin-form-group">
+                <label for="promo3Price">Precio combo</label>
+                <input type="text" id="promo3Price" value="$10.500">
+              </div>
+              <div class="admin-form-group">
+                <label for="promo3Save">Ahorro / Obsequio</label>
+                <input type="text" id="promo3Save" value="2 Galletas Gratis">
+              </div>
+            </div>
+          </div>
+
+          <!-- Promo 4 -->
+          <div class="admin-card">
+            <h3>Promo 4: Paquete Familiar</h3>
+            <div class="admin-form-group">
+              <label for="promo4Title">Título de la oferta</label>
+              <input type="text" id="promo4Title" value="Paquete Familiar">
+            </div>
+            <div class="admin-form-group">
+              <label for="promo4Desc">Descripción del combo</label>
+              <textarea id="promo4Desc" rows="2">Pide 6 empanadas calientes y te incluimos 1 porción de ponqué casero esponjoso de cortesía.</textarea>
+            </div>
+            <div class="admin-form-row">
+              <div class="admin-form-group">
+                <label for="promo4Price">Precio combo</label>
+                <input type="text" id="promo4Price" value="$18.000">
+              </div>
+              <div class="admin-form-group">
+                <label for="promo4Save">Ahorro / Obsequio</label>
+                <input type="text" id="promo4Save" value="Ponqué Gratis">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:right;">
+          <button class="admin-btn-save" onclick="savePromosConfig()">
+            <i class="fa-solid fa-floppy-disk"></i> Guardar Promociones
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= 3. TAB CONFIGURACIÓN ================= -->
+      <div class="admin-section" id="adminSection-config">
+        <div class="admin-section-title" style="margin-bottom:1rem;font-size:1.1rem;font-weight:800;color:#0f172a;">
+          <i class="fa-solid fa-sliders" style="color:#c26a3a;"></i> Configuración del Negocio
+        </div>
+        <p style="font-size:0.85rem;color:#64748b;margin-bottom:1.5rem;">
+          Ajusta los canales de venta, métodos de pago y tarifas de la tienda virtual.
+        </p>
+
+        <div class="admin-config-grid">
+          <!-- WhatsApp y Pedidos -->
+          <div class="admin-card">
+            <h3><i class="fa-brands fa-whatsapp" style="color:#25d366;"></i> WhatsApp de Pedidos</h3>
+            <p>Los pedidos de los clientes llegarán directamente a este número.</p>
+            <div class="admin-form-group">
+              <label for="cfgWhatsapp">Número con código de país (ej: 573118362926)</label>
+              <input type="text" id="cfgWhatsapp" placeholder="573118362926">
+            </div>
+          </div>
+
+          <!-- Nequi -->
+          <div class="admin-card">
+            <h3><i class="fa-solid fa-mobile-screen-button" style="color:#6366f1;"></i> Pagos Nequi</h3>
+            <p>Número de cuenta Nequi mostrado a los clientes para transferencias.</p>
+            <div class="admin-form-group">
+              <label for="cfgNequi">Número Nequi</label>
+              <input type="text" id="cfgNequi" placeholder="3118362926">
+            </div>
+          </div>
+
+          <!-- Costos Domicilio por Zonas -->
+          <div class="admin-card">
+            <h3><i class="fa-solid fa-motorcycle" style="color:#f59e0b;"></i> Costos de Domicilio por Zonas</h3>
+            <p>Tarifas de entrega aplicadas según la zona en Yopal (Urbana vs Más lejana).</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:0.75rem;">
+              <div class="admin-form-group">
+                <label for="cfgDomicilioUrbano">Zona Urbana (ej: 7000)</label>
+                <input type="number" id="cfgDomicilioUrbano" min="0" step="500" placeholder="7000">
+              </div>
+              <div class="admin-form-group">
+                <label for="cfgDomicilioLejano">Zona Más Lejana (ej: 10000)</label>
+                <input type="number" id="cfgDomicilioLejano" min="0" step="500" placeholder="10000">
+              </div>
+            </div>
+          </div>
+
+          <!-- Dirección & Horarios -->
+          <div class="admin-card">
+            <h3><i class="fa-solid fa-location-dot" style="color:#ef4444;"></i> Sede & Horarios</h3>
+            <p>Información mostrada para pedidos de "Recoger en el local".</p>
+            <div class="admin-form-group">
+              <label for="cfgDireccion">Dirección de la cafetería</label>
+              <input type="text" id="cfgDireccion" placeholder="Cra. 23 No. 12-86, Yopal, Casanare">
+            </div>
+            <div class="admin-form-group">
+              <label for="cfgHorario">Horario de atención</label>
+              <input type="text" id="cfgHorario" placeholder="Lunes a Domingo: 6:00 AM - 8:00 PM">
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:right;">
+          <button class="admin-btn-save" onclick="saveStoreConfigForm()">
+            <i class="fa-solid fa-floppy-disk"></i> Guardar Configuración de Tienda
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= 4. TAB SEGURIDAD ================= -->
+      <div class="admin-section" id="adminSection-acceso">
+        <div class="admin-section-title" style="margin-bottom:1rem;font-size:1.1rem;font-weight:800;color:#0f172a;">
+          <i class="fa-solid fa-key" style="color:#c26a3a;"></i> Seguridad & Acceso Administrador
+        </div>
+        <div class="admin-card" style="max-width:500px;">
+          <h3>Actualizar credenciales de acceso</h3>
+          <p>Cambia el usuario y contraseña utilizados para ingresar a este panel.</p>
+          <div class="admin-form-group">
+            <label for="newAdminUser">Nuevo Usuario</label>
+            <input type="text" id="newAdminUser" placeholder="Ej: admin" autocomplete="off">
+          </div>
+          <div class="admin-form-group">
+            <label for="newAdminPass">Nueva Contraseña</label>
+            <input type="password" id="newAdminPass" placeholder="Mínimo 6 caracteres">
+          </div>
+          <div class="admin-form-group">
+            <label for="confirmAdminPass">Confirmar Contraseña</label>
+            <input type="password" id="confirmAdminPass" placeholder="Repite la contraseña">
+          </div>
+          <button class="admin-btn-save" onclick="saveAdminPassword()" style="margin-top:0.5rem;width:100%;">
+            <i class="fa-solid fa-floppy-disk"></i> Actualizar Credenciales
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= 5. TAB AYUDA & RESPALDO ================= -->
+      <div class="admin-section" id="adminSection-info">
+        <div class="admin-section-title" style="margin-bottom:1rem;font-size:1.1rem;font-weight:800;color:#0f172a;">
+          <i class="fa-solid fa-circle-question" style="color:#c26a3a;"></i> Ayuda, Acceso & Respaldo
+        </div>
+        <div class="admin-config-grid">
+          <div class="admin-card">
+            <h3><i class="fa-solid fa-key"></i> Métodos de acceso al panel</h3>
+            <p>Puedes abrir este panel en cualquier momento mediante:</p>
+            <ul style="font-size:0.88rem;color:#334155;line-height:1.8;padding-left:1.2rem;margin-bottom:1rem;">
+              <li>Hacer <strong>3 clics seguidos</strong> sobre el copyright al pie de la página.</li>
+              <li>Hacer clic en el icono discreto del <strong>icono de candado</strong> junto al copyright.</li>
+              <li>Presionar la combinación de teclas <strong>Ctrl + Shift + A</strong> en tu teclado.</li>
+            </ul>
+            <div style="background:#f1f5f9;padding:0.8rem;border-radius:8px;font-size:0.82rem;color:#475569;">
+              <strong>Credenciales de fábrica:</strong><br>
+              Usuario: <code>admin</code> | Contraseña: <code>villacafe2026</code>
+            </div>
+          </div>
+
+          <div class="admin-card" style="border-left:4px solid #ef4444;">
+            <h3 style="color:#dc2626;"><i class="fa-solid fa-triangle-exclamation"></i> Zona de Recuperación</h3>
+            <p>Si deseas reiniciar la carta a los 17 productos iniciales de Villa Café o borrar datos de prueba:</p>
+            <button class="admin-btn-reset" onclick="resetToDefaultCatalog()"
+                    style="background:#fee2e2;color:#dc2626;border-color:#fca5a5;padding:0.75rem 1.2rem;font-weight:800;width:100%;">
+              Restablecer Catálogo Original de Fábrica
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Barra Inferior Fija de Guardado -->
+    <div class="admin-save-bar" id="adminSaveBar">
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <i class="fa-solid fa-lightbulb" style="color:#c26a3a;"></i>
+        <p>Puedes editar los precios directamente en la tabla o hacer clic en <strong>+ Nuevo Producto</strong>.</p>
+      </div>
+      <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;">
+        <button class="admin-btn-reset" onclick="resetToDefaultCatalog()">Restablecer</button>
+        <button class="admin-btn-save" onclick="saveQuickPrices()">
+          <i class="fa-solid fa-floppy-disk"></i> Guardar precios de la tabla
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       7. MODAL CREAR / EDITAR PRODUCTO (MODAL BOX)
+       ============================================================ -->
+  <div class="admin-modal-overlay" id="adminProductModalOverlay">
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <h3 id="adminModalTitle">Nuevo Producto</h3>
+        <button type="button" class="admin-modal-close" onclick="closeProductModal()" title="Cerrar">&times;</button>
+      </div>
+
+      <div class="admin-modal-body">
+        <input type="hidden" id="editProductId" value="">
+
+        <!-- Fila 1: Nombre y Precio -->
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label for="editProductName">Nombre del producto *</label>
+            <input type="text" id="editProductName" placeholder="Ej: Cappuccino Vainilla" required>
+          </div>
+          <div class="admin-form-group">
+            <label for="editProductPrice">Precio en COP *</label>
+            <input type="number" id="editProductPrice" min="0" step="100" placeholder="Ej: 4500" required>
+          </div>
+        </div>
+
+        <!-- Fila 2: Categoría y Etiqueta -->
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label for="editProductCategory">Categoría</label>
+            <select id="editProductCategory" onchange="onCategorySelectChange(this.value)">
+              <option value="comidas">Comidas Tradicionales</option>
+              <option value="bebidas">Bebidas & Café Especial</option>
+              <option value="lacteos">Lácteos Naturales</option>
+              <option value="panaderia">Panadería Artesanal</option>
+              <option value="otro">+ Otra categoría personalizada</option>
+            </select>
+          </div>
+          <div class="admin-form-group">
+            <label for="editProductBadge">Etiqueta destacada (opcional)</label>
+            <input type="text" id="editProductBadge" placeholder="Ej: Favorito, Popular, Nuevo">
+          </div>
+        </div>
+
+        <!-- Fila opcional: Categoría personalizada -->
+        <div class="admin-form-group" id="customCategoryWrap" style="display:none;">
+          <label for="editProductCustomCat">Nombre de la nueva categoría</label>
+          <input type="text" id="editProductCustomCat" placeholder="Ej: Postres Caseros">
+        </div>
+
+        <!-- Fila 3: Imagen del Producto -->
+        <div class="admin-form-group">
+          <label for="editProductImgPreset">Foto del producto</label>
+          <select id="editProductImgPreset" onchange="onImgPresetChange(this.value)">
+            <option value="assets/img/products/empanadas-pipian.jpeg">Empanadas de Pipián</option>
+            <option value="assets/img/products/empanadas-harina.jpeg">Empanadas de Harina</option>
+            <option value="assets/img/products/bunuelos-chicha.jpeg">Buñuelos con Chicha</option>
+            <option value="assets/img/products/chocolate-bunuelos.jpeg">Buñuelos con Chocolate</option>
+            <option value="assets/img/products/desayuno.jpeg">Desayuno Especial</option>
+            <option value="assets/img/products/sandwich.jpeg">Sándwich Especial</option>
+            <option value="assets/img/products/mazamorra.jpeg">Mazamorra con Buñuelos</option>
+            <option value="assets/img/products/salpicon.jpeg">Salpicón Especial</option>
+            <option value="assets/img/products/limonada-cafe.jpeg">Café Helado / Tinto</option>
+            <option value="assets/img/products/jugo-mora.jpeg">Jugo Natural</option>
+            <option value="assets/img/products/bebidas-linea.jpeg">Café con Leche / Bebidas</option>
+            <option value="assets/img/products/avena.jpeg">Avena Natural</option>
+            <option value="assets/img/products/yogurt.jpeg">Yogurt Natural</option>
+            <option value="assets/img/products/kumis.jpeg">Kumis Natural</option>
+            <option value="assets/img/products/kumis-galones.jpeg">Kumis por Galones</option>
+            <option value="assets/img/products/galletas.jpeg">Galletas Artesanales</option>
+            <option value="assets/img/products/torta.jpeg">Torta / Ponqué Casero</option>
+            <option value="assets/img/logo/logo-villacafe.jpg">Logo Villa Café</option>
+            <option value="custom">Ingresar URL o ruta personalizada...</option>
+          </select>
+
+          <input type="text" id="editProductImgUrl" placeholder="Ruta o URL de imagen personalizada"
+                 style="display:none;margin-top:0.5rem;" oninput="updateImgPreview(this.value)">
+
+          <div class="admin-img-preview-box">
+            <img id="editProductImgPreview" src="assets/img/products/empanadas-pipian.jpeg" class="admin-img-preview" alt="Vista previa" onerror="this.src='assets/img/logo/logo-villacafe.jpg'">
+            <div class="admin-img-preview-info">
+              <strong id="previewFileName" style="display:block;color:#1e293b;">Vista previa</strong>
+              <span>Esta imagen se mostrará en el catálogo para los clientes.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fila 4: Descripción -->
+        <div class="admin-form-group">
+          <label for="editProductDesc">Descripción del producto</label>
+          <textarea id="editProductDesc" rows="3" placeholder="Describe los ingredientes, tamaño o sabor..."></textarea>
+        </div>
+
+        <!-- Acciones del Modal -->
+        <div class="admin-modal-actions">
+          <button type="button" class="admin-btn-cancel" onclick="closeProductModal()">Cancelar</button>
+          <button type="button" class="admin-btn-save" onclick="saveProductModal()">
+            <i class="fa-solid fa-floppy-disk"></i> Guardar Producto
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       8. BANNER DE COOKIES (KOQUIS) & PRIVACIDAD
+       ============================================================ -->
+  <aside class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Aviso de Cookies y Privacidad">
+    <div class="cookie-banner__header">
+      <span class="cookie-banner__icon"><i class="fa-solid fa-cookie-bite"></i></span>
+      <h4 class="cookie-banner__title">Koquis & Tu Privacidad en Villa Café</h4>
+    </div>
+    <p class="cookie-banner__text">
+      En Cafetería Villa Café utilizamos almacenamiento local y cookies técnicas necesarias para recordar tu pedido en el carrito, tus preferencias de entrega y brindarte una atención rápida sin interrupciones. No compartimos tus datos con terceros ni publicidad invasiva. Conoce más en nuestra <a href="javascript:void(0)" onclick="openModalCookies()">Política de Cookies</a> y <a href="javascript:void(0)" onclick="openModalDatos()">Tratamiento de Datos (Ley 1581 de 2012)</a>.
+    </p>
+    <div class="cookie-banner__actions">
+      <button type="button" class="btn-cookie-config" onclick="openModalCookies()">Preferencias</button>
+      <button type="button" class="btn-cookie-essential" onclick="aceptarSoloNecesarias()">Solo necesarias</button>
+      <button type="button" class="btn-cookie-accept" onclick="aceptarCookies()">Aceptar todas</button>
+    </div>
+  </aside>
+
+  <!-- ============================================================
+       9. MODAL: POLÍTICA DE TRATAMIENTO DE DATOS (LEY 1581 DE 2012)
+       ============================================================ -->
+  <div class="legal-modal-overlay" id="modalTratamientoDatos" role="dialog" aria-modal="true" aria-labelledby="titleModalDatos">
+    <div class="legal-modal-box">
+      <div class="legal-modal-header">
+        <h3 id="titleModalDatos"><i class="fa-solid fa-shield-halved" style="color:var(--color-accent);"></i> Política de Tratamiento de Datos (Ley 1581 de 2012) Personales</h3>
+        <button type="button" class="legal-modal-close" onclick="closeModalDatos()" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="legal-modal-body">
+        <span class="legal-badge-pill">Habeas Data · Ley 1581 de 2012 (Colombia)</span>
+
+        <h4>1. Identificación del Responsable del Tratamiento</h4>
+        <p>
+          <strong>CAFETERÍA VILLA CAFÉ</strong>, establecimiento de comercio ubicado en la <strong>Cra. 23 No. 12-86, Yopal, Casanare, Colombia</strong>, línea de atención y WhatsApp <strong>311 836 2926</strong>, es el responsable del tratamiento y protección de los datos personales suministrados voluntariamente por los clientes y usuarios a través de esta plataforma digital.
+        </p>
+
+        <h4>2. Marco Legal y Ámbito de Aplicación</h4>
+        <p>
+          La presente política se rige bajo los principios de legalidad, finalidad, libertad, veracidad, transparencia, acceso y circulación restringida, seguridad y confidencialidad consagrados en la <strong>Ley Estatutaria 1581 de 2012</strong>, el <strong>Decreto 1377 de 2013</strong> y demás normas concordantes sobre protección de datos personales en la República de Colombia.
+        </p>
+
+        <h4>3. Datos Personales Recolectados</h4>
+        <p>Para la debida atención y despacho de pedidos, Cafetería Villa Café recolecta exclusivamente los datos necesarios y pertinentes:</p>
+        <ul>
+          <li><strong>Datos de contacto y entrega:</strong> Nombre completo, número de teléfono/WhatsApp, dirección de domicilio en Yopal y barrio o referencia de entrega.</li>
+          <li><strong>Datos de consumo:</strong> Número de mesa (cuando la orden es presencial en la cafetería), productos seleccionados, forma de pago acordada y observaciones del pedido.</li>
+        </ul>
+        <p><em>Nota: Cafetería Villa Café no almacena datos bancarios ni números de tarjetas de crédito o débito; los pagos digitales se gestionan directamente a través de Nequi o Wompi.</em></p>
+
+        <h4>4. Finalidad del Tratamiento de los Datos</h4>
+        <p>Los datos suministrados serán utilizados con las siguientes finalidades comerciales legítimas:</p>
+        <ul>
+          <li>Procesar, preparar, confirmar y despachar pedidos de alimentos y bebidas para entrega a domicilio, servicio en mesa o recogida en tienda.</li>
+          <li>Contacto directo vía WhatsApp o llamada telefónica para confirmar direcciones, disponibilidad de productos o tiempos estimados de entrega.</li>
+          <li>Atención de peticiones, quejas, reclamos o sugerencias (PQRS).</li>
+          <li>Envío de promociones especiales y novedades de la cafetería, siempre que el usuario no manifieste su negativa.</li>
+        </ul>
+
+        <h4>5. Derechos del Titular de los Datos (Habeas Data)</h4>
+        <p>Como titular de sus datos personales, usted tiene derecho en todo momento a:</p>
+        <ul>
+          <li><strong>Conocer, actualizar y rectificar</strong> sus datos personales frente a Cafetería Villa Café.</li>
+          <li><strong>Solicitar prueba</strong> de la autorización otorgada para el tratamiento de datos.</li>
+          <li><strong>Ser informado</strong> sobre el uso que se ha dado a sus datos personales.</li>
+          <li><strong>Revocar la autorización</strong> o solicitar la <strong>supresión de sus datos</strong> cuando considere que no se respetan los principios, derechos y garantías legales.</li>
+          <li>Acceder en forma gratuita a sus datos personales objeto de tratamiento.</li>
+        </ul>
+
+        <h4>6. Canales de Atención para el Ejercicio de sus Derechos</h4>
+        <p>
+          Para ejercer sus derechos de Habeas Data (conocer, actualizar o suprimir sus datos), puede comunicarse con nosotros a través de:
+        </p>
+        <ul>
+          <li><strong>WhatsApp Oficial:</strong> <a href="https://wa.me/573118362926" target="_blank" style="color:var(--color-accent);font-weight:700;">+57 311 836 2926</a></li>
+          <li><strong>Atención presencial:</strong> Cra. 23 No. 12-86, Yopal, Casanare.</li>
+        </ul>
+
+        <h4>7. Seguridad y Almacenamiento</h4>
+        <p>
+          Cafetería Villa Café adopta medidas técnicas y administrativas razonables para proteger la información contra pérdida, acceso no autorizado o alteración. Los datos de sesión y carrito se almacenan de manera local y cifrada en el navegador del usuario (LocalStorage).
+        </p>
+
+        <h4>8. Vigencia</h4>
+        <p>
+          Esta política rige a partir del 1 de enero de 2026 y permanecerá vigente mientras Cafetería Villa Café preste sus servicios comerciales o hasta que se efectúen actualizaciones normativas.
+        </p>
+      </div>
+      <div class="legal-modal-footer">
+        <button type="button" class="btn-legal-accept" onclick="closeModalDatos()">Entendido y Acepto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       10. MODAL: POLÍTICA Y PREFERENCIAS DE COOKIES
+       ============================================================ -->
+  <div class="legal-modal-overlay" id="modalCookies" role="dialog" aria-modal="true" aria-labelledby="titleModalCookies">
+    <div class="legal-modal-box">
+      <div class="legal-modal-header">
+        <h3 id="titleModalCookies"><i class="fa-solid fa-cookie-bite" style="color:var(--color-accent);"></i> Política de Cookies & Almacenamiento</h3>
+        <button type="button" class="legal-modal-close" onclick="closeModalCookies()" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="legal-modal-body">
+        <span class="legal-badge-pill">Transparencia Digital · Experiencia Villa Café</span>
+
+        <h4>¿Qué son las cookies y el almacenamiento local?</h4>
+        <p>
+          Una cookie o clave de almacenamiento local (<code>localStorage</code>) es un pequeño fragmento de texto que un sitio web guarda en tu navegador para recordar información sobre tu visita, permitiendo que la navegación sea mucho más fluida, rápida y personalizada.
+        </p>
+
+        <h4>¿Qué tipos de almacenamiento utilizamos en Villa Café?</h4>
+        <ul>
+          <li>
+            <strong>1. Cookies Técnicas y Esenciales (Obligatorias):</strong><br>
+            Son estrictamente indispensables para que puedas comprar y ordenar. Permiten conservar los productos agregados a tu carrito (<code>villacafe_cart</code>), recordar tus opciones de entrega (domicilio, mesa o recoger), mantener actualizados los precios y catálogo de la tienda (<code>villacafe_catalog</code>) y validar el acceso de administración.
+          </li>
+          <li style="margin-top:0.6rem;">
+            <strong>2. Cookies de Preferencias y Funcionalidad:</strong><br>
+            Guardan tus elecciones de consentimiento (para no mostrarte el aviso repetidamente en cada visita) y recuerdan el filtro de categoría activo para mayor comodidad.
+          </li>
+          <li style="margin-top:0.6rem;">
+            <strong>3. Enlaces a Servicios de Pago y Mensajería:</strong><br>
+            Para facilitarte el pago y el envío del pedido, la página se comunica de forma directa y segura con WhatsApp y Wompi/Nequi. Cafetería Villa Café no emplea cookies de rastreo publicitario invasivo ni comparte historiales de navegación con redes de anuncios externas.
+          </li>
+        </ul>
+
+        <h4>¿Cómo puedes gestionar o eliminar las cookies?</h4>
+        <p>
+          Puedes aceptar todas las cookies recomendadas para disfrutar de la experiencia completa, optar únicamente por las necesarias para ordenar, o borrar en cualquier momento la memoria caché y cookies desde la configuración de privacidad de tu navegador web (Chrome, Edge, Safari o Firefox).
+        </p>
+      </div>
+      <div class="legal-modal-footer">
+        <button type="button" class="btn-cookie-essential" onclick="aceptarSoloNecesarias()" style="color:#374151;border-color:#d1d5db;background:#fff;">Solo Necesarias</button>
+        <button type="button" class="btn-legal-accept" onclick="aceptarCookies()">Aceptar Todas las Cookies</button>
+      </div>
+    </div>
+  </div>
+
+    <!-- ============================================================
+       MODALES LEGALES COMPLETOS (POLÍTICAS E-COMMERCE)
+       ============================================================ -->
+
+  <!-- 1. AVISO LEGAL -->
+  <div class="legal-modal-overlay" id="modalAvisoLegal" role="dialog" aria-modal="true">
+    <div class="legal-modal-box">
+      <div class="legal-modal-header">
+        <h3><i class="fa-solid fa-scale-balanced" style="color:var(--color-accent);"></i> Aviso Legal e Identificación</h3>
+        <button type="button" class="legal-modal-close" onclick="closeLegalModal('modalAvisoLegal')">&times;</button>
+      </div>
+      <div class="legal-modal-body">
+        <span class="legal-badge-pill">Información Comercial Transparente</span>
+        <h4>1. Identificación del Titular del Sitio Web</h4>
+        <p>En cumplimiento con las normas de comercio electrónico y protección al consumidor, se informa a los usuarios que el presente sitio web es operado por:</p>
+        <ul>
+          <li><strong>Razón Comercial:</strong> Cafetería Villa Café</li>
+          <li><strong>Ubicación y Sede Física:</strong> Cra. 23 No. 12-86, Yopal, Casanare, Colombia</li>
+          <li><strong>Línea de Atención al Cliente:</strong> (+57) 311 836 2926</li>
+          <li><strong>Canal Oficial de WhatsApp:</strong> 311 836 2926</li>
+          <li><strong>Actividad Comercial:</strong> Elaboración y expendio de alimentos típicos, bebidas artesanales, panadería, lácteos y cafetería con servicio de domicilio.</li>
+        </ul>
+        <h4>2. Objeto del Sitio Web</h4>
+        <p>Este portal web tiene por finalidad poner a disposición de clientes y usuarios en la ciudad de Yopal el catálogo de productos frescos, información institucional, precios vigentes y el sistema automatizado para coordinar pedidos a domicilio y pagos directos.</p>
+      </div>
+      <div class="legal-modal-footer">
+        <button type="button" class="btn-legal-accept" onclick="closeLegalModal('modalAvisoLegal')">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. TÉRMINOS Y CONDICIONES -->
+  <div class="legal-modal-overlay" id="modalTerminos" role="dialog" aria-modal="true">
+    <div class="legal-modal-box">
+      <div class="legal-modal-header">
+        <h3><i class="fa-solid fa-file-contract" style="color:var(--color-accent);"></i> Términos y Condiciones de Uso</h3>
+        <button type="button" class="legal-modal-close" onclick="closeLegalModal('modalTerminos')">&times;</button>
+      </div>
+      <div class="legal-modal-body">
+        <span class="legal-badge-pill">Condiciones Contractuales y Reglas de Uso</span>
+        <h4>1. Aceptación de los Términos</h4>
+        <p>Al acceder, navegar o realizar un pedido a través de la plataforma web de Cafetería Villa Café, el usuario declara haber leído, comprendido y aceptado en su totalidad las presentes condiciones de uso.</p>
+        <h4>2. Proceso de Pedidos y Disponibilidad</h4>
+        <p>Nuestros productos alimenticios se elaboran a diario con ingredientes frescos de la más alta calidad. La disponibilidad de combos, empanadas y lácteos está sujeta a la producción del día. En caso de agotarse algún producto tras confirmar el pedido, nuestro equipo se contactará de inmediato por llamada o WhatsApp para ofrecer un reemplazo del mismo o mayor valor.</p>
+        <h4>3. Precios y Medios de Pago</h4>
+        <p>Todos los precios se encuentran expresados en pesos colombianos (COP). Se admiten pagos mediante transferencia Nequi, pasarela Wompi (Bancolombia, tarjetas de crédito/débito) y pago en efectivo contra entrega.</p>
+      </div>
+      <div class="legal-modal-footer">
+        <button type="button" class="btn-legal-accept" onclick="closeLegalModal('modalTerminos')">Aceptar Términos</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. POLÍTICA DE ENVÍOS Y ENTREGAS -->
+  <div class="legal-modal-overlay" id="modalEnvios" role="dialog" aria-modal="true">
+    <div class="legal-modal-box">
+      <div class="legal-modal-header">
+        <h3><i class="fa-solid fa-motorcycle" style="color:var(--color-accent);"></i> Política de Envíos y Domicilios</h3>
+        <button type="button" class="legal-modal-close" onclick="closeLegalModal('modalEnvios')">&times;</button>
+      </div>
+      <div class="legal-modal-body">
+        <span class="legal-badge-pill">Logística Ágil en Yopal</span>
+        <h4>1. Cobertura y Tarifas de Entrega</h4>
+        <p>Realizamos domicilios en Yopal, Casanare organizados en dos zonas de cobertura:</p>
+        <ul>
+          <li><strong>Zona Urbana:</strong> Casco urbano y barrios de Yopal por <strong>$7.000 COP</strong>.</li>
+          <li><strong>Zona Más Lejana / Periferia:</strong> Zonas campestres, condominios, veredas y afueras por <strong>$10.000 COP</strong>.</li>
+        </ul>
+        <p>La tarifa seleccionada se discrimina con total transparencia en el resumen del pedido antes de confirmar la compra.</p>
+        <h4>3. Tiempos Estimados de Entrega</h4>
+        <ul>
+          <li><strong>Empanadas, bebidas frías y lácteos:</strong> 25 a 40 minutos.</li>
+          <li><strong>Desayunos especiales y combos preparados:</strong> 35 a 50 minutos según volumen del turno.</li>
+          <li><strong>Días festivos o lluvias fuertes:</strong> El tiempo de entrega puede extenderse entre 10 y 15 minutos adicionales garantizando siempre la seguridad del domiciliario.</li>
+        </ul>
+      </div>
+      <div class="legal-modal-footer">
+        <button type="button" class="btn-legal-accept" onclick="closeLegalModal('modalEnvios')">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. POLÍTICA DE DEVOLUCIONES Y REEMBOLSOS -->
+  <div class="legal-modal-overlay" id="modalDevoluciones" role="dialog" aria-modal="true">
+    <div class="legal-modal-box">
+      <div class="legal-modal-header">
+        <h3><i class="fa-solid fa-arrow-rotate-left" style="color:var(--color-accent);"></i> Política de Devoluciones y Garantía</h3>
+        <button type="button" class="legal-modal-close" onclick="closeLegalModal('modalDevoluciones')">&times;</button>
+      </div>
+      <div class="legal-modal-body">
+        <span class="legal-badge-pill">Garantía de Frescura y Calidad</span>
+        <h4>1. Naturaleza de los Productos Alimenticios</h4>
+        <p>Por tratarse de productos perecederos de consumo inmediato (comida preparada, jugos naturales y lácteos frescos), el derecho de retracto común no aplica una vez el producto ha sido elaborado o despachado, de conformidad con el artículo 47 de la Ley 1480 de 2011 (Estatuto del Consumidor en Colombia).</p>
+        <h4>2. Casos de Garantía y Reembolso</h4>
+        <p>Cafetería Villa Café responderá al 100% en los siguientes casos justificados:</p>
+        <ul>
+          <li><strong>Pedido incorrecto o incompleto:</strong> Si al recibir el pedido falta un producto o no corresponde a lo ordenado, se enviará de inmediato el producto correcto sin costo de envío alguno, o se reintegrará el dinero equivalente vía Nequi.</li>
+          <li><strong>Inconformidad con la calidad del alimento:</strong> Si el producto llega en mal estado debido al transporte o defecto de preparación, se realizará la reposición inmediata del producto.</li>
+        </ul>
+        <h4>3. Tiempo para Reportar Novedades</h4>
+        <p>Cualquier novedad debe ser notificada por el cliente en un plazo máximo de <strong>1 hora</strong> posterior a la entrega física del pedido, adjuntando fotografía o video del producto al WhatsApp <strong>311 836 2926</strong>.</p>
+      </div>
+      <div class="legal-modal-footer">
+        <button type="button" class="btn-legal-accept" onclick="closeLegalModal('modalDevoluciones')">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. POLÍTICA DE SEGURIDAD Y DERECHOS DE AUTOR -->
+  <div class="legal-modal-overlay" id="modalSeguridad" role="dialog" aria-modal="true">
+    <div class="legal-modal-box">
+      <div class="legal-modal-header">
+        <h3><i class="fa-solid fa-shield-halved" style="color:var(--color-accent);"></i> Seguridad de la Información & Copyright</h3>
+        <button type="button" class="legal-modal-close" onclick="closeLegalModal('modalSeguridad')">&times;</button>
+      </div>
+      <div class="legal-modal-body">
+        <span class="legal-badge-pill">Protección Tecnológica y Propiedad Intelectual</span>
+        <h4>1. Medidas de Seguridad de la Información</h4>
+        <p>Cafetería Villa Café aplica rigurosas directrices técnicas para salvaguardar la navegación y la información del usuario:</p>
+        <ul>
+          <li><strong>Comunicaciones Seguras:</strong> Todos los datos enviados hacia pasarelas autorizadas (Wompi y Nequi) se canalizan con protocolos criptográficos seguros (TLS/HTTPS).</li>
+          <li><strong>No Almacenamiento de Datos Financieros:</strong> Esta plataforma <strong>nunca almacena</strong> contraseñas bancarias, números completos de tarjeta de crédito ni códigos de seguridad CVV. Todo cobro es procesado en servidores certificados PCI-DSS.</li>
+        </ul>
+        <h4>2. Propiedad Intelectual y Derechos de Autor (Copyright)</h4>
+        <p>© 2026 Cafetería Villa Café. Todos los derechos reservados. Todos los logotipos, fotografías de productos, esquemas de diseño, textos descriptivos e isotipos son propiedad exclusiva de Cafetería Villa Café o cuentan con las debidas licencias de uso. Queda prohibida su reproducción o distribución comercial sin autorización previa.</p>
+      </div>
+      <div class="legal-modal-footer">
+        <button type="button" class="btn-legal-accept" onclick="closeLegalModal('modalSeguridad')">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- MODAL DEDICADO: ESTATUTO DEL CONSUMIDOR (LEY 1480 DE 2011) -->
+  <div class="legal-modal-overlay" id="modalConsumidor" role="dialog" aria-modal="true">
+    <div class="legal-modal-box">
+      <div class="legal-modal-header">
+        <h3><i class="fa-solid fa-building-columns" style="color:var(--color-accent);"></i> Estatuto del Consumidor (Ley 1480 de 2011)</h3>
+        <button type="button" class="legal-modal-close" onclick="closeLegalModal('modalConsumidor')">&times;</button>
+      </div>
+      <div class="legal-modal-body">
+        <span class="legal-badge-pill">Protección y Derechos del Consumidor Colombiano</span>
+        <h4>1. Marco Legal y Compromiso de Transparencia</h4>
+        <p>En <strong>Cafetería Villa Café</strong> cumplimos rigurosamente las disposiciones establecidas en la <strong>Ley 1480 de 2011 (Estatuto del Consumidor)</strong> de la República de Colombia y las directrices de la Superintendencia de Industria y Comercio (SIC), garantizando el respeto por los derechos de todos nuestros clientes.</p>
+
+        <h4>2. Derechos del Consumidor en Villa Café</h4>
+        <ul>
+          <li><strong>Derecho a recibir productos de calidad:</strong> Todos nuestros alimentos, empanadas, desayunos típicos y lácteos se preparan con estrictos estándares de higiene, inocuidad y frescura diaria.</li>
+          <li><strong>Derecho a la información veraz y suficiente:</strong> Los precios publicados en el catálogo incluyen todos los conceptos y no presentan costos ocultos. La tarifa de domicilio ($7.000 COP urbana / $10.000 COP zona lejana en Yopal) se discrimina claramente antes del pago.</li>
+          <li><strong>Derecho a la reclamación y garantía:</strong> Si un producto entregado presenta inconsistencias en su preparación, peso o estado físico, el cliente tiene derecho a la reposición inmediata del producto o a la devolución del dinero.</li>
+          <li><strong>Derecho a la protección frente a publicidad engañosa:</strong> Las imágenes y descripciones corresponden fielmente a los productos preparados y comercializados en nuestra sede.</li>
+        </ul>
+
+        <h4>3. Excepción Legal del Derecho de Retracto (Art. 47 numeral 4)</h4>
+        <p>De conformidad con el numeral 4 del artículo 47 de la Ley 1480 de 2011, se exceptúa del derecho de retracto común en las compras a distancia los <strong>contratos de suministro de bienes que, por su naturaleza, no puedan ser devueltos o puedan deteriorarse o caducar con rapidez</strong> (alimentos y bebidas preparados para consumo inmediato).</p>
+
+        <h4>4. Canales de Peticiones, Quejas y Reclamos (PQR)</h4>
+        <p>Disponemos de atención prioritaria e inmediata para atender cualquier inquietud o solicitud:</p>
+        <ul>
+          <li><strong>Línea Telefónica y WhatsApp PQR:</strong> (+57) 311 836 2926</li>
+          <li><strong>Atención Presencial:</strong> Cra. 23 No. 12-86, Yopal, Casanare</li>
+          <li><strong>Autoridad de Vigilancia y Control:</strong> Superintendencia de Industria y Comercio (SIC) — <a href="https://www.sic.gov.co" target="_blank" rel="noopener" style="color:var(--color-accent);font-weight:700;">www.sic.gov.co</a></li>
+        </ul>
+      </div>
+      <div class="legal-modal-footer">
+        <button type="button" class="btn-legal-accept" onclick="closeLegalModal('modalConsumidor')">Entendido y Conforme</button>
+      </div>
+    </div>
+  </div>
+  <div class="admin-toast" id="adminToast"></div>
+
+    
+
+  <!-- Scripts -->
+  <script src="assets/js/tienda.js?v=2026"></script>
+  <script src="assets/js/admin.js?v=2026"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+

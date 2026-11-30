@@ -1,0 +1,71 @@
+/* ============================================================
+   CAFETERIA VILLA CAFE — Variables de Diseno CSS
+   Paleta: Blanco, Grises Elegantes y Toques de Cafe
+   Archivo: assets/css/variables.css
+   ============================================================ */
+:root {
+  /* Blancos y Grises */
+  --color-white: #ffffff;
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+
+  /* Toques de Café */
+  --color-coffee-dark: #2b170e;
+  --color-coffee: #4d2d1d;
+  --color-accent: #c26a3a;
+  --color-accent-hover: #a85427;
+  --color-accent-light: #fef5f0;
+  --color-accent-border: #f2d6c6;
+
+  /* Estados y Pagos */
+  --color-green: #25d366;
+  --color-green-hover: #1eaa4f;
+  --color-nequi: #6e30d4;
+  --color-wompi: #f5a623;
+
+  /* Tipografías & Sombras */
+  --font-main: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 50px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.09);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--color-gray-50);
+  color: var(--color-gray-800);
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
